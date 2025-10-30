@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Sistema Loja</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+    <header>
+        <h1>🔐 Login Sistema Loja</h1>
+    </header>
+    <main class="container">
+        <form action="/login" method="POST" class="form-login">
+            <label for="usuario">Usuário:</label>
+            <input type="text" id="usuario" name="usuario" required placeholder="Digite seu usuário">
+
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" required placeholder="Digite sua senha">
+
+            <button type="submit" class="btn">Entrar</button>
+
+            <p class="erro">
+                <script>
+                    if (window.location.search.includes('erro=1')) {
+                        document.write('⚠️ Usuário ou senha inválidos!');
+                    }
+                </script>
+            </p>
+        </form>
+    </main>
+</body>
+
+</html>

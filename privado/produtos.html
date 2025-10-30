@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Produtos Cadastrados</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+    <header>
+        <h1>📋 Produtos</h1>
+    </header>
+    <main class="container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Produto</th>
+                    <th>Preço</th>
+                    <th>Estoque</th>
+                    <th>Categoria</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabela-produtos">
+                <!-- Os dados serão preenchidos pelo backend / API -->
+            </tbody>
+        </table>
+
+        <a href="area.html" class="btn btn-voltar">⬅ Voltar</a>
+    </main>
+    <script>
+        // Carrega produtos via API
+        async function carregarProdutos() {
+          try {
+            const res = await fetch('/api/produtos');
+            const produtos = await res.json();
+            const tbody = document.getElementById('tabela-produtos');
+      
+            produtos.forEach(prod => {
+              const tr = document.createElement('tr');
+      
+              tr.innerHTML = `
+                <td>${prod.id_produto}</td>
+                <td>${prod.nome_produto}</td>
+                <td>R$ ${parseFloat(prod.preco).toFixed(2)}</td>
+                <td>${prod.estoque}</td>
+                <td>${prod.nome_categoria}</td>
+                <td>
+                  <a href="cadastro.html?id=${prod.id_produto}" class="btn">Editar</a>
+                  <a href="#" onclick="excluirProduto(${prod.id_produto})" class="btn btn-sair">Excluir</a>
+                </td>
+              `;
+              tbody.appendChild(tr);
+            });
+          } catch (err) {
+            console.error('Erro ao carregar produtos:', err);
+          }
+        }
+      
+        // Função para excluir produto
+        async function excluirProduto(id) {
+          if (confirm('Deseja realmente excluir este produto?')) {
+            try {
+              await fetch(`/api/produtos/${id}`, { method: 'DELETE' });
+              alert('Produto excluído com sucesso!');
+              location.reload();
+            } catch (err) {
+              console.error('Erro ao excluir produto:', err);
+            }
+          }
+        }
+      
+        // Executa ao carregar a página
+        carregarProdutos();
+      </script>      
+</body>
+
+</html>
